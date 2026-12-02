@@ -1,10 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Unbounded:wght@300;400;500&display=swap");
+
+/* ========================================
+   BASE
+======================================== */
 
 :root {
   color-scheme: dark;
   font-family: "Inter", sans-serif;
   color: #f5f5f5;
   background: #080808;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -32,26 +37,37 @@ a {
   text-decoration: none;
 }
 
+/* ========================================
+   SITE
+======================================== */
+
 .site-shell {
+  position: relative;
   width: 100%;
   overflow: hidden;
   background: #080808;
 }
 
+/* ========================================
+   HEADER
+======================================== */
+
 .site-header {
   position: absolute;
   inset: 0 0 auto;
   z-index: 10;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   padding: 34px 5.2%;
 }
 
 .wordmark {
   font-family: "IBM Plex Mono", monospace;
   font-size: 17px;
-  letter-spacing: .035em;
+  letter-spacing: 0.035em;
   color: #f2f2f2;
 }
 
@@ -64,59 +80,46 @@ a {
   gap: clamp(18px, 3.2vw, 48px);
 }
 
-.site-nav a,
-.hero-kicker,
-.section-index,
-.section-overline,
-.hero-index,
-.scroll-cue,
-.site-footer {
-  font-family: "IBM Plex Mono", monospace;
-  font-weight: 400;
-}
-
 .site-nav a {
+  font-family: "IBM Plex Mono", monospace;
   font-size: 10px;
-  letter-spacing: .17em;
+  font-weight: 400;
+  letter-spacing: 0.17em;
   color: #9b9b9b;
-  transition: color .25s ease;
+  transition: color 0.25s ease;
 }
 
 .site-nav a:hover {
   color: #fff;
 }
 
+/* ========================================
+   HERO
+======================================== */
+
 .hero {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
   width: 100%;
-  min-height: 720px;
   height: 100svh;
-  max-height: 1100px;
+  min-height: 720px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 47%, rgba(255,255,255,.055), transparent 43%),
-    #080808;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.hero-atmosphere {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 52%, transparent 0 22%, rgba(0,0,0,.3) 70%),
-    linear-gradient(180deg, rgba(0,0,0,.12), transparent 25%, transparent 75%, rgba(0,0,0,.35));
-}
+/* Particle Human */
 
 .particle-human {
   position: absolute;
   inset: 0;
   z-index: 0;
+
   width: 100%;
   height: 100%;
+
   pointer-events: none;
 }
 
@@ -126,126 +129,52 @@ a {
   height: 100%;
 }
 
-.hero-copy {
-  position: relative;
-  z-index: 2;
-  width: min(90%, 900px);
-  margin-top: 4vh;
-  text-align: center;
-  pointer-events: none;
-  text-shadow: 0 2px 30px rgba(0,0,0,.9);
-}
-
-.hero-kicker {
-  margin: 0 0 24px;
-  color: rgba(225,225,225,.72);
-  font-size: 9px;
-  letter-spacing: .34em;
-}
-
-.hero-copy h1 {
-  margin: 0;
-  color: rgba(250,250,250,.94);
-  font-size: clamp(27px, 4.15vw, 54px);
-  font-weight: 300;
-  line-height: 1.34;
-  letter-spacing: -.045em;
-}
-
-.hero-index {
+/* Main Typography */
+.hero-title {
   position: absolute;
-  right: 5.2%;
-  bottom: 50%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #777;
-  font-size: 8px;
-  letter-spacing: .12em;
-  writing-mode: vertical-rl;
-}
+  z-index: 5;
 
-.index-line {
-  width: 1px;
-  height: 42px;
-  background: linear-gradient(#777, transparent);
-}
-
-.scroll-cue {
-  position: absolute;
-  bottom: 35px;
+  top: 50%;
   left: 50%;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 13px;
-  color: #858585;
-  font-size: 8px;
-  letter-spacing: .24em;
-  transform: translateX(-50%);
-}
+  transform: translate(-50%, -50%);
 
-.scroll-line {
-  width: 1px;
-  height: 34px;
-  background: linear-gradient(#aaa, transparent);
-  transform-origin: top;
-  animation: scroll-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes scroll-pulse {
-  0%, 100% { opacity: .35; transform: scaleY(.65); }
-  50% { opacity: .9; transform: scaleY(1); }
-}
-
-.content-section {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(100px, 1fr) 2fr;
-  gap: 8%;
-  min-height: 68vh;
-  padding: 150px 12%;
-  border-top: 1px solid rgba(255,255,255,.11);
-  background: #080808;
-}
-
-.section-index {
-  margin: 8px 0 0;
-  color: #777;
-  font-size: 9px;
-  letter-spacing: .18em;
-}
-
-.section-body {
-  padding-top: 0;
-}
-
-.section-overline {
-  margin: 0 0 30px;
-  color: #777;
-  font-size: 9px;
-  letter-spacing: .24em;
-}
-
-.section-body h2 {
+  width: 90%;
   margin: 0;
-  color: #eee;
-  font-size: clamp(42px, 7vw, 88px);
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(24px, 4.2vw, 58px);
   font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -.055em;
+  line-height: 1.3;
+  color: #9b9b9b;
+  text-align: center;
+
+  pointer-events: none;
 }
+
+/* ========================================
+   FOOTER
+======================================== */
 
 .site-footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+
   padding: 28px 5.2%;
-  border-top: 1px solid rgba(255,255,255,.1);
-  color: #666;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  font-family: "IBM Plex Mono", monospace;
   font-size: 8px;
-  letter-spacing: .18em;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+
+  color: #666;
 }
+
+/* ========================================
+   RESPONSIVE
+======================================== */
 
 @media (max-width: 640px) {
   .site-header {
@@ -262,49 +191,22 @@ a {
 
   .site-nav a {
     font-size: 8px;
-    letter-spacing: .1em;
+    letter-spacing: 0.1em;
   }
 
   .hero {
     min-height: 650px;
   }
 
-  .hero-copy {
-    margin-top: 0;
-  }
-
-  .hero-kicker {
-    font-size: 8px;
-    letter-spacing: .22em;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(25px, 7vw, 38px);
-  }
-
-  .hero-index {
-    display: none;
-  }
-
-  .content-section {
-    grid-template-columns: 1fr;
-    gap: 58px;
-    min-height: 58vh;
-    padding: 100px 8%;
-  }
-
-  .section-body h2 {
-    font-size: clamp(48px, 13vw, 70px);
+  .hero-title {
+    width: 94%;
+    font-size: clamp(22px, 6.5vw, 36px);
+    line-height: 1.5;
+    letter-spacing: -0.06em;
   }
 
   .site-footer {
     padding: 24px 6%;
     font-size: 7px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-line {
-    animation: none;
   }
 }
